@@ -19,6 +19,15 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Driftlight — this entry's own hand-in for the space exploration bounty. The game lives in
+// game/ as plain static files with no build step: pilot the survey ship ISV Kestrel across a
+// seeded sector, scoop plasma from the nebulae to keep the tank alive, scan each world from
+// orbit, then hold a survey channel to log its discovery in the ship's log. Survey all nine
+// worlds before the fuel runs out. This file only does the handing in: it copies game/ and
+// screenshots/ beside the dossier the vendored library builds, under the caps below.
+const ENTRY_TITLE = 'Driftlight';
+const ENTRY_KIND = 'space exploration';
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -50,6 +59,7 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+if (process.exitCode !== 1) console.log(`main.ts: handed in ${ENTRY_TITLE} (${ENTRY_KIND})`);
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
